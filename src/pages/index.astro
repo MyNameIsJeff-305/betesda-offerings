@@ -1,11 +1,300 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+const churchName = "Betesda Church Miami";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const easyTitheUrl =
+  "https://app.easytithe.com/app/form/e7f3b791-7725-4786-9b67-15ac639bee2b";
+
+const zelleEmail = "betesdachurchmiami@gmail.com";
+const smsNumber = "(786) 751-5153";
+
+const easyTitheQR = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(
+  easyTitheUrl
+)}`;
+
+const zelleQR = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&data=${encodeURIComponent(
+  zelleEmail
+)}`;
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ofrendas | {churchName}</title>
+
+  <style>
+    :root {
+      --bg-1: #020617;
+      --bg-2: #030712;
+      --water-1: rgba(56,189,248,0.18);
+      --water-2: rgba(56,189,248,0.10);
+      --water-3: rgba(125,211,252,0.06);
+
+      --card: rgba(15,23,42,0.55);
+      --border: rgba(255,255,255,0.08);
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+
+      --primary: #22c55e;
+      --secondary: #38bdf8;
+    }
+
+    [data-theme="light"] {
+      --bg-1: #ffffff;
+      --bg-2: #ffffff;
+      --water-1: rgba(99,102,241,0.20);
+      --water-2: rgba(99,102,241,0.10);
+      --water-3: rgba(99,102,241,0.05);
+
+      --card: rgba(255,255,255,0.65);
+      --border: rgba(0,0,0,0.08);
+      --text: #020617;
+      --muted: #475569;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+
+      background:
+        radial-gradient(1200px 600px at 50% 75%, var(--water-1), transparent 60%),
+        radial-gradient(1600px 800px at 45% 80%, var(--water-2), transparent 70%),
+        radial-gradient(2000px 1000px at 55% 85%, var(--water-3), transparent 75%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2));
+
+      animation: keynoteFlow 90s infinite linear;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(16px, 4vw, 32px);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: inherit;
+      filter: blur(40px);
+      opacity: 0.55;
+      z-index: 0;
+      animation: keynoteDrift 60s infinite ease-in-out;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      /* background:
+        radial-gradient(600px 300px at 50% 70%,
+          rgba(255,255,255,0.10),
+          transparent 70%); */
+      opacity: 0.35;
+      animation: keynoteGlow 24s infinite ease-in-out;
+      z-index: 0;
+    }
+
+    @keyframes keynoteFlow {
+      0% { background-position: 50% 75%, 45% 80%, 55% 85%, center; }
+      50% { background-position: 52% 72%, 48% 82%, 58% 88%, center; }
+      100% { background-position: 50% 75%, 45% 80%, 55% 85%, center; }
+    }
+
+    @keyframes keynoteDrift {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+      100% { transform: translateY(0); }
+    }
+
+    @keyframes keynoteGlow {
+      0% { opacity: 0.25; }
+      50% { opacity: 0.45; }
+      100% { opacity: 0.25; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 16px;
+    }
+
+    .toggle {
+      background: var(--card);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    #churchLogo {
+      width: clamp(56px, 10vw, 80px);
+      margin-bottom: 12px;
+      transition: opacity 0.25s ease;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 6vw, 3.4rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-bottom: clamp(28px, 6vw, 46px);
+      font-size: clamp(1rem, 3vw, 1.15rem);
+    }
+
+    .methods {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: clamp(24px, 6vw, 40px);
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(22px);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      padding: clamp(24px, 6vw, 40px);
+      box-shadow: 0 40px 80px rgba(0,0,0,0.45);
+    }
+
+    .card h2 {
+      font-size: clamp(1.2rem, 4vw, 1.4rem);
+    }
+
+    .card p {
+      font-size: clamp(0.95rem, 3vw, 1rem);
+      line-height: 1.5;
+    }
+
+    .qr img {
+      width: clamp(160px, 50vw, 240px);
+      height: auto;
+      background: white;
+      padding: 14px;
+      border-radius: 16px;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: var(--primary);
+      color: #020617;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .button.secondary {
+      background: var(--secondary);
+    }
+
+    .footer {
+      margin-top: clamp(36px, 8vw, 56px);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <div class="top-bar">
+      <button id="themeToggle" class="toggle">🌙 / ☀️</button>
+    </div>
+
+    <img
+      id="churchLogo"
+      src="/betesda-church-logo.png"
+      alt="{churchName} Logo"
+    />
+
+    <h1>Mi Ofrenda para Dios</h1>
+    <p class="subtitle">Gracias por sembrar en la obra de Dios 🙏</p>
+
+    <section class="methods">
+      <div class="card">
+        <h2>💳 EasyTithe</h2>
+        <p>
+          Escanea el código QR<br />
+          o toca el botón para ofrendar de forma segura<br />
+          a través de EasyTithe.
+        </p>
+        <div class="qr">
+          <img src={easyTitheQR} />
+        </div>
+        <a href={easyTitheUrl} target="_blank" class="button">
+          Ofrendar con EasyTithe
+        </a>
+      </div>
+
+      <div class="card">
+        <h2>📱 Zelle / SMS</h2>
+        <p>
+          Envía <b>“Donar”</b> por SMS al <b>{smsNumber}</b><br />
+          o usa Zelle al correo:<br />
+          <b>{zelleEmail}</b>
+        </p>
+        <div class="qr">
+          <img src={zelleQR} />
+        </div>
+        <a href={`sms:${smsNumber}`} class="button secondary">
+          Enviar SMS
+        </a>
+      </div>
+    </section>
+
+    <div class="footer">
+      {churchName} • “Cada uno dé como propuso en su corazón” (2 Co. 9:7)
+    </div>
+  </main>
+
+  <script>
+    const toggle = document.getElementById("themeToggle");
+    const root = document.documentElement;
+    const logo = document.getElementById("churchLogo");
+
+    const darkLogo = "/betesda-church-logo-2.png";
+    const lightLogo = "/betesda-church-logo.png";
+
+    function updateLogo(theme) {
+      logo.style.opacity = 0;
+      setTimeout(() => {
+        logo.src = theme === "light" ? lightLogo : darkLogo;
+        logo.style.opacity = 1;
+      }, 120);
+    }
+
+    const savedTheme = localStorage.getItem("theme") || "dark";
+    root.setAttribute("data-theme", savedTheme);
+    updateLogo(savedTheme);
+
+    toggle.onclick = () => {
+      const current = root.getAttribute("data-theme");
+      const next = current === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+      updateLogo(next);
+    };
+  </script>
+</body>
+</html>
